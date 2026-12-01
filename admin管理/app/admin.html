@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>管理程式｜番社參拾</title>
+<link id="adminIcon" rel="icon" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css?v=20261118-stacked-mosaic">
+</head>
+<body>
+
+<section class="login" id="portableError" hidden><div class="login-box">
+<h1>USB 管理程式</h1><p id="portableErrorText" role="alert"></p>
+<p>授權失效時，請先結束程式，再執行 USB 中的「首次設定或更新授權.cmd」。</p>
+<button class="btn" id="portableRetry" type="button">重新載入</button>
+</div></section>
+<!-- 管理介面 -->
+<div id="app" class="app" hidden>
+  <header class="top">
+    <strong class="brand">番社參拾 USB 管理</strong><small id="portableRepo"></small>
+    <span class="dirty" id="dirty" hidden>有尚未發布的修改</span>
+    <span class="spacer"></span>
+    <a class="btn" id="publicSite" href="#" target="_blank" rel="noopener">看網站</a>
+    <button class="btn primary" id="publishBtn" type="button" disabled>發布</button>
+    <button class="btn plain" id="logoutBtn" type="button">結束 USB 管理</button>
+  </header>
+  <div class="body">
+    <nav class="side" id="tabs" aria-label="管理項目"></nav>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+
+<div class="boot" id="boot">載入中…</div>
+
+<!-- 照片選擇視窗 -->
+<dialog class="modal" id="picker">
+  <div class="modal-head"><h2>選擇照片</h2><button class="btn plain" type="button" data-close>關閉</button></div>
+  <div class="modal-body">
+    <label class="btn primary upload">上傳新照片<input type="file" accept="image/*" multiple hidden id="pickerFile"></label>
+    <span class="muted">一般照片壓縮至 300 KB 內、透明圖片 1 MB 內；長邊最多 1600px，原始檔上限 20 MB。</span>
+    <div class="urlpick"><label>或貼上照片庫的相對路徑（uploads/...）<input id="pickerUrl" type="text" placeholder="uploads/2026/10/example.jpg"></label>
+      <button class="btn" type="button" data-act="pickUrl">使用這個網址</button></div>
+    <label class="photo-search">搜尋照片檔名<input id="pickerSearch" type="search" data-photo-search="picker" placeholder="輸入檔名或路徑"></label><p class="muted" id="pickerSearchStatus" aria-live="polite"></p>
+    <div class="lib" id="pickerLib"></div>
+    <div class="picker-selection" id="pickerSelection" hidden><span id="pickerSelectionCount"></span><button type="button" class="btn primary" id="pickerConfirm" data-act="pickerConfirm" disabled>插入已選照片</button></div>
+  </div>
+</dialog>
+
+<dialog class="modal photo-preview" id="photoPreview" aria-labelledby="photoPreviewTitle">
+  <div class="modal-head"><h2 id="photoPreviewTitle">照片放大查看</h2><button class="btn plain" type="button" data-close autofocus>關閉</button></div>
+  <div class="photo-preview-stage"><img id="photoPreviewImage" alt=""></div>
+  <div class="photo-preview-footer"><div class="row-acts"><button class="btn" type="button" data-preview-step="-1">上一張</button><span id="photoPreviewCount"></span><button class="btn" type="button" data-preview-step="1">下一張</button></div><p id="photoPreviewName"></p><p id="photoPreviewStatus" role="status"></p></div>
+</dialog>
+
+<!-- 通用對話框 -->
+<dialog class="modal" id="dlg">
+  <div class="modal-head"><h2 id="dlgTitle"></h2><button class="btn plain" type="button" data-close>關閉</button></div>
+  <div class="modal-body" id="dlgBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="portable.js?v=20261111-usb"></script>
+<script src="content-settings.js?v=20261028-booking-correction"></script>
+<script src="visit-hours.js?v=20261023-closures"></script>
+<script src="admin.js?v=20261119-year-photos"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
