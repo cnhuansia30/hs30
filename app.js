@@ -2743,6 +2743,7 @@ return qrcode;})();
         (combined && S.breakdown ? '<small style="display:block">' + esc(template(S.breakdown,{base:base.toLocaleString('zh-TW'),live:live.toLocaleString('zh-TW')})) + '</small>' : '') +
         (S.mode === 'combined' && counterCode() && !trackingAllowed() ? '<small class="stats-host-note" style="display:block">' + esc(S.inactiveHostText == null ? '此網域不記錄點閱；正式網站開放後開始計數。' : S.inactiveHostText) + '</small>' : '');
     }
+    box.title = '歷史基數加上新站統計；公開數字定期更新，並非即時。';
     draw(null);
     var code = counterCode();
     if (S.mode !== 'combined' || !code) return Promise.resolve();
@@ -2903,7 +2904,21 @@ return qrcode;})();
       var s = document.createElement('script');
       s.async = true; s.src = 'https://gc.zgo.at/count.js';
       s.setAttribute('data-goatcounter', 'https://' + code + '.goatcounter.com/count');
-      s.setAttribute('data-goatcounter-settings', JSON.stringify({no_session: !C.statistics || C.statistics.countEveryPageview !== false}));
+      // no_session is a per-count option, not an accepted script-attribute setting.
+      // Disable the library's automatic call, then send exactly one initial hit.
+      s.setAttribute('data-goatcounter-settings', JSON.stringify({no_onload:true}));
+      s.onload = function () {
+        var sent = false;
+        function countInitialView() {
+          if (sent || document.visibilityState === 'hidden' || document.visibilityState === 'prerender') return;
+          if (!window.goatcounter || typeof window.goatcounter.count !== 'function') return;
+          sent = true;
+          document.removeEventListener('visibilitychange', countInitialView);
+          window.goatcounter.count(C.statistics && C.statistics.countEveryPageview === false ? {} : {no_session:true});
+        }
+        document.addEventListener('visibilitychange', countInitialView);
+        countInitialView();
+      };
       document.body.appendChild(s);
     }
   }
@@ -4093,5 +4108,6 @@ function bookingEntry(svc) { return q({view:'booking',item:svc ? (svc.slug || sv
  if(document.fonts)document.fonts.ready.then(schedule);
  schedule();
 })();
+
 
 
