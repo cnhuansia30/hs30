@@ -382,12 +382,12 @@
  },
  "statistics": {
   "show": true,
-  "historicalViews": 135220,
+  "historicalViews": 135221,
   "label": "累計點閱",
   "unit": "次",
   "mode": "combined",
   "historicalLabel": "舊站累計點閱",
-  "breakdown": "舊站 {base} ＋ 新站 {live}",
+  "breakdown": "",
   "countEveryPageview": true,
   "allowedHosts": [
    "hs30.org.tw",
