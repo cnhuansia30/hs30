@@ -382,7 +382,7 @@
  },
  "statistics": {
   "show": true,
-  "historicalViews": 132595,
+  "historicalViews": 135220,
   "label": "累計點閱",
   "unit": "次",
   "mode": "combined",
